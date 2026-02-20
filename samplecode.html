@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARChain | Unified Command Center</title>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500;800&display=swap');
+
+        :root {
+            --accent: #ff0000; 
+            --accent-bright: #ff4d4d;
+            --text: #ffffff; 
+            --glass: rgba(10, 2, 2, 0.5);
+            --glass-heavy: rgba(15, 2, 2, 0.85);
+            --glow: 0 0 25px rgba(255, 0, 0, 0.6);
+            --border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        
+        body { 
+            background: #000 url('32135wded.webp') no-repeat center center fixed; 
+            background-size: cover;
+            color: var(--text); 
+            font-family: 'JetBrains Mono', monospace; 
+            margin: 0; display: flex; height: 100vh; overflow: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* GLASS SIDEBAR */
+        nav { 
+            width: 320px; background: var(--glass);
+            backdrop-filter: blur(25px) saturate(180%);
+            border-right: var(--border);
+            padding: 40px 25px; display: flex; flex-direction: column; z-index: 100;
+        }
+
+        .logo { font-size: 2.8rem; font-weight: 800; color: var(--accent); margin-bottom: 50px; text-shadow: var(--glow); letter-spacing: -2px; }
+
+        .nav-item { 
+            display: flex; align-items: center; gap: 15px; padding: 15px; 
+            color: rgba(255,255,255,0.6); cursor: pointer; border-radius: 10px;
+            margin-bottom: 10px; font-size: 1rem; font-weight: 500;
+        }
+        .nav-item:hover { color: var(--accent-bright); background: rgba(255, 0, 0, 0.15); }
+
+        /* THEME SWITCHER BUTTON IN SIDEBAR */
+        .theme-btn {
+            margin-top: 20px; background: transparent; border: 1px dashed var(--accent);
+            color: var(--accent); padding: 12px; cursor: pointer; font-family: inherit;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .theme-btn:hover { background: var(--accent); color: white; }
+
+        /* MAIN CONTENT */
+        main { flex: 1; padding: 60px; z-index: 5; overflow-y: auto; background: radial-gradient(circle at center, transparent, rgba(0,0,0,0.8)); }
+
+        .header { border-bottom: 4px solid var(--accent); padding-bottom: 25px; margin-bottom: 50px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        
+        .card { 
+            background: var(--glass-heavy); backdrop-filter: blur(10px);
+            border: var(--border); padding: 35px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .card:hover { border-color: var(--accent); box-shadow: var(--glow); transform: translateY(-5px); }
+
+        /* MODAL / INFO OVERLAY */
+        #infoOverlay {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 600px; background: #0a0101; border: 2px solid var(--accent);
+            padding: 40px; z-index: 1000; display: none; box-shadow: 0 0 100px black;
+        }
+
+        .btn-action { 
+            width: 100%; background: transparent; border: 2px solid var(--accent); 
+            color: white; padding: 15px; margin-top: 20px; cursor: pointer; 
+            font-weight: 800; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .btn-action:hover { background: var(--accent); color: #000; }
+    </style>
+</head>
+<body>
+
+    <input type="file" id="bgInput" style="display:none;" accept="image/*" onchange="updateBackground(event)">
+
+    <nav>
+        <div class="logo">ARCHAIN</div>
+        <div class="nav-item" onclick="showInfo('live')"><ion-icon name="pulse-outline"></ion-icon> LIVE_TELEMETRY</div>
+        <div class="nav-item" onclick="showInfo('blocks')"><ion-icon name="shield-outline"></ion-icon> PROOF_VAULT</div>
+        <div class="nav-item" onclick="showInfo('anomalies')"><ion-icon name="bug-outline"></ion-icon> ANOMALY_LOGS</div>
+        
+        <button class="theme-btn" onclick="document.getElementById('bgInput').click()">
+            <ion-icon name="image-outline"></ion-icon> CHANGE THEME
+        </button>
+    </nav>
+
+    <main>
+        <div class="header">
+            <h1 style="font-size: 3rem; margin:0; font-weight: 800;">ARCHAIN SYSTEM INTERFACE</h1>
+            <p style="color:var(--accent); font-weight: 500; font-size: 1.2rem; margin-top: 10px;">
+                HAWKINS LAB // DECENTRALIZED PROOF-OF-SERVICE [cite: 2]
+            </p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3 style="color:var(--accent); margin-top:0;">SYSTEM DIAGNOSTIC</h3>
+                <p style="font-size:0.8rem; color:#888;">AI Logic scanning for maintenance fraud. [cite: 17]</p>
+                <button class="btn-action" onclick="showInfo('diag')">Initialize</button>
+            </div>
+
+            <div class="card">
+                <h3 style="color:var(--accent); margin-top:0;">AR VERIFICATION</h3>
+                <p style="font-size:0.8rem; color:#888;">Interactive 3D repair guides active. [cite: 17, 20]</p>
+                <button class="btn-action" onclick="showInfo('ar')">Verify</button>
+            </div>
+
+            <div class="card">
+                <h3 style="color:var(--accent); margin-top:0;">IOT TELEMETRY</h3>
+                <p style="font-size:0.8rem; color:#888;">Vibration and thermal margin tracking. [cite: 17, 18]</p>
+                <button class="btn-action" onclick="showInfo('iot')">Link Node</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="infoOverlay">
+        <h2 id="modalTitle" style="color:var(--accent); margin-top:0;"></h2>
+        <p id="modalBody" style="line-height:1.6; color:#ccc;"></p>
+        <button class="btn-action" onclick="closeInfo()">TERMINATE LINK</button>
+    </div>
+
+    <script>
+        const content = {
+            live: "Real-time telemetry streams active. Monitoring 14 industrial assets for sensor deviations. [cite: 11]",
+            blocks: "Accessing Ethereum Testnet. All repair evidence hashes are stored immutably to eliminate disputes. [cite: 21]",
+            anomalies: "Scanning logs for maintenance fraud. AI identification detects anomalous reporting patterns. [cite: 17]",
+            diag: "Running full diagnostic... Current status: SECURE. No unverified repairs detected in last 24h. [cite: 50]",
+            ar: "ARCore tracking established. Linking machine action to visual proof for blockchain storage. [cite: 18, 26]",
+            iot: "IoT Node GGSIPU-B linked. Synchronizing physical vibration data with digital twin. [cite: 17]"
+        };
+
+        function showInfo(key) {
+            document.getElementById('modalTitle').innerText = key.toUpperCase() + "_PROTOCOL";
+            document.getElementById('modalBody').innerText = content[key];
+            document.getElementById('infoOverlay').style.display = 'block';
+        }
+
+        function closeInfo() { document.getElementById('infoOverlay').style.display = 'none'; }
+
+        function updateBackground(event) {
+            const file = event.target.files[0];
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.body.style.backgroundImage = `url('${e.target.result}')`;
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+</html>
